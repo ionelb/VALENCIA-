@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Valencià 6è - App Educativa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --dark: #2C3E50;
+            --light: #F7F9FC;
+            --success: #2ECC71;
+            --error: #E74C3C;
+            --warning: #F39C12;
+        }
+
+        html, body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            height: 100%;
+            overflow-x: hidden;
+            color: var(--dark);
+        }
+
+        .app-container {
+            max-width: 100%;
+            min-height: 100vh;
+            height: 100%;
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Aviso de Antivirus */
+        .antivirus-notice {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: rgba(46, 204, 113, 0.95);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .antivirus-notice::before {
+            content: '✓';
+            background: white;
+            color: var(--success);
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        /* Copyright */
+        .copyright {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            color: rgba(255,255,255,0.9);
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            z-index: 9999;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Animaciones */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.4); }
+            50% { box-shadow: 0 0 0 20px rgba(255, 107, 107, 0); }
+        }
+
+        @keyframes confetti {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Pantalla de inicio */
+        .home-screen {
+            min-height: 100vh;
+            padding: 60px 20px 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+            margin-top: 20px;
+        }
+
+        .logo {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            font-weight: 900;
+            color: white;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            margin: 0 auto 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .title {
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            color: white;
+            font-weight: 900;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            color: rgba(255,255,255,0.9);
+            font-weight: 600;
+        }
+
+        /* Menú de temas */
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            width: 100%;
+            max-width: 800px;
+            margin-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .topics-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .topic-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            border: 4px solid transparent;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .topic-card:hover, .topic-card:active {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-color: var(--accent);
+        }
+
+        .topic-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .topic-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1.2;
+        }
+
+        .topic-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background: var(--success);
+            transition: width 0.5s ease;
+        }
+
+        /* Pantalla de tema */
+        .topic-screen {
+            display: none;
+            min-height: 100vh;
+            background: var(--light);
+            animation: slideIn 0.3s ease;
+            overflow-y: auto;
+            padding-bottom: 80px;
+        }
+
+        .topic-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 60px 20px 20px;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .back-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            backdrop-filter: blur(10px);
+        }
+
+        .topic-header h2 {
+            font-size: clamp(1.3rem, 5vw, 2rem);
+            font-weight: 900;
+        }
+
+        /* Tabs */
+        .tabs-container {
+            display: flex;
+            gap: 10px;
+            padding: 20px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            position: sticky;
+            top: 140px;
+            background: var(--light);
+            z-index: 99;
+            border-bottom: 2px solid rgba(0,0,0,0.05);
+        }
+
+        .tabs-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab {
+            flex: 0 0 auto;
+            padding: 12px 20px;
+            background: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .tab-icon {
+            font-size: 1.1rem;
+        }
+
+        /* Contenido de tabs */
+        .tab-content {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.5s ease;
+            min-height: 400px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Sección Estudiar */
+        .study-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--secondary);
+        }
+
+        .study-card h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .study-card p, .study-card li {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .study-card ul {
+            padding-left: 20px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--accent) 0%, #fff3cd 100%);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 2px dashed var(--warning);
+        }
+
+        .example-box {
+            background: #e3f2fd;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #2196F3;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        /* Sección Test */
+        .quiz-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.9rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 20px;
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+
+        .answer-options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .answer-btn {
+            background: #f8f9fa;
+            border: 3px solid #e9ecef;
+            border-radius: 15px;
+            padding: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .answer-btn:hover:not(.disabled) {
+            background: #e3f2fd;
+            border-color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .answer-btn.correct {
+            background: #d4edda;
+            border-color: var(--success);
+            color: #155724;
+            animation: pulse 0.5s ease;
+        }
+
+        .answer-btn.wrong {
+            background: #f8d7da;
+            border-color: var(--error);
+            color: #721c24;
+            animation: shake 0.5s ease;
+        }
+
+        .answer-btn.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .answer-indicator {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            flex-shrink: 0;
+            font-size: 0.85rem;
+        }
+
+        .answer-btn.correct .answer-indicator {
+            background: var(--success);
+            color: white;
+        }
+
+        .answer-btn.wrong .answer-indicator {
+            background: var(--error);
+            color: white;
+        }
+
+        .answer-btn:not(.correct):not(.wrong) .answer-indicator {
+            background: #dee2e6;
+            color: #6c757d;
+        }
+
+        /* Sección Juegos */
+        .games-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .games-grid {
+                grid-template-columns: repeat(2, 1fr);
+                max-width: 800px;
+            }
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .game-header {
+            padding: 25px;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .game-header.memory { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .game-header.match { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .game-header.speed { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .game-header.wordsearch { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+
+        .game-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .game-title {
+            font-size: 1.4rem;
+            font-weight: 900;
+        }
+
+        .game-body {
+            padding: 25px;
+        }
+
+        .play-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .play-btn.memory { background: #667eea; }
+        .play-btn.match { background: #f5576c; }
+        .play-btn.speed { background: #4facfe; }
+        .play-btn.wordsearch { background: #43e97b; }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Juego Memory */
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 350px;
+            margin: 20px auto;
+        }
+
+        @media (min-width: 480px) {
+            .memory-game {
+                grid-template-columns: repeat(4, 1fr);
+                max-width: 400px;
+            }
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+            position: relative;
+            min-height: 80px;
+        }
+
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+            background: white;
+            border: 3px solid var(--secondary);
+        }
+
+        .memory-card.matched {
+            background: var(--success);
+            animation: bounce 0.5s ease;
+            pointer-events: none;
+        }
+
+        .memory-card-content {
+            display: none;
+            font-size: 0.8rem;
+            text-align: center;
+            padding: 5px;
+            transform: rotateY(180deg);
+            font-weight: 700;
+        }
+
+        .memory-card.flipped .memory-card-content {
+            display: block;
+        }
+
+        /* Juego de Emparejar */
+        .match-game {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .match-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .match-item {
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+            border: 3px solid #e9ecef;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-align: center;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .match-item:hover {
+            border-color: var(--secondary);
+            transform: scale(1.02);
+        }
+
+        .match-item.selected {
+            border-color: var(--primary);
+            background: #fff3cd;
+        }
+
+        .match-item.matched {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+            pointer-events: none;
+        }
+
+        .match-item.wrong {
+            background: var(--error);
+            border-color: var(--error);
+            color: white;
+            animation: shake 0.5s ease;
+        }
+
+        /* Progreso */
+        .progress-bar {
+            background: rgba(255,255,255,0.3);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(255, 230, 109, 0.5);
+        }
+
+        .score-display {
+            position: fixed;
+            top: 50px;
+            right: 10px;
+            background: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-weight: 900;
+            color: var(--primary);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 1rem;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            max-width: 350px;
+            width: 100%;
+            animation: bounce 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .modal-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .modal-title {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .modal-message {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .modal-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            animation: confetti 3s ease-out forwards;
+            z-index: 3000;
+        }
+
+        /* Streak Counter */
+        .streak-counter {
+            position: fixed;
+            top: 90px;
+            right: 10px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 800;
+            display: none;
+            align-items: center;
+            gap: 5px;
+            z-index: 999;
+            animation: bounce 0.5s ease;
+            font-size: 0.9rem;
+        }
+
+        .streak-counter.active {
+            display: flex;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--dark);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success { background: var(--success); }
+        .toast.error { background: var(--error); }
+
+        /* Tablas */
+        .responsive-table {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .responsive-table table {
+            width: 100%;
+            min-width: 280px;
+            border-collapse: collapse;
+        }
+
+        .responsive-table td, .responsive-table th {
+            padding: 10px;
+            border: 1px solid #ddd;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Aviso de Antivirus -->
+        <div class="antivirus-notice">
+            App verificada
+        </div>
+
+        <!-- Copyright -->
+        <div class="copyright">
+            © Ionel Balan 2026
+        </div>
+
+        <!-- Score Display -->
+        <div class="score-display" id="scoreDisplay" style="display: none;">
+            ⭐ <span id="scoreValue">0</span>
+        </div>
+
+        <!-- Streak Counter -->
+        <div class="streak-counter" id="streakCounter">
+            🔥 <span id="streakValue">0</span>
+        </div>
+
+        <!-- Pantalla de Inicio -->
+        <div class="home-screen" id="homeScreen">
+            <div class="logo-container">
+                <div class="logo">V6</div>
+                <h1 class="title">Valencià 6è</h1>
+                <p class="subtitle">Segon Trimestre</p>
+            </div>
+            
+            <div class="topics-grid" id="topicsGrid">
+                <!-- Generado por JS -->
+            </div>
+        </div>
+
+        <!-- Pantalla de Tema -->
+        <div class="topic-screen" id="topicScreen">
+            <div class="topic-header">
+                <button class="back-btn" onclick="goHome()">← Tornar</button>
+                <h2 id="topicTitle">Tema</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="topicProgress" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="tabs-container">
+                <button class="tab active" onclick="switchTab('study', this)">
+                    <span class="tab-icon">📚</span> Estudiar
+                </button>
+                <button class="tab" onclick="switchTab('test', this)">
+                    <span class="tab-icon">✏️</span> Test
+                </button>
+                <button class="tab" onclick="switchTab('games', this)">
+                    <span class="tab-icon">🎮</span> Jocs
+                </button>
+            </div>
+
+            <div class="tab-content active" id="studyTab">
+                <!-- Contenido generado por JS -->
+            </div>
+
+            <div class="tab-content" id="testTab">
+                <div class="quiz-container" id="quizContainer">
+                    <!-- Quiz generado por JS -->
+                </div>
+            </div>
+
+            <div class="tab-content" id="gamesTab">
+                <div class="games-grid" id="gamesGrid">
+                    <!-- Juegos generados por JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal-overlay" id="modal">
+            <div class="modal-content">
+                <span class="modal-icon" id="modalIcon">🎉</span>
+                <h3 class="modal-title" id="modalTitle">Felicitats!</h3>
+                <p class="modal-message" id="modalMessage">Has completat el test!</p>
+                <button class="modal-btn" onclick="closeModal()">Continuar</button>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script>
+        // Datos completos de los temas
+        const topicsData = {
+            substantius: {
+                title: "Substantius i Pronoms",
+                icon: "👤",
+                color: "#FF6B6B",
+                study: {
+                    theory: [
+                        {
+                            title: "El Substantiu",
+                            content: "El substantiu és una paraula que serveix per a anomenar persones, animals, coses, llocs, sentiments o idees.",
+                            types: [
+                                "Comuns i propis (cotxe, València)",
+                                "Concrets i abstractes (taula, amor)",
+                                "Individuals i col·lectius (arbre, bosc)"
+                            ],
+                            extra: "El gènere pot ser masculí o femení. El nombre pot ser singular o plural."
+                        },
+                        {
+                            title: "Els Pronoms",
+                            content: "Els pronoms són paraules que substitueixen el substantiu per a no repetir-lo.",
+                            types: [
+                                "Personals (jo, tu, ell, nosaltres)",
+                                "Demostratius (aquest, aquell)",
+                                "Possessius (meu, teu, seu)",
+                                "Interrogatius (qui, què, qual)"
+                            ]
+                        }
+                    ],
+                    examples: [
+                        { left: "La Maria", right: "Ella" },
+                        { left: "El cotxe de Joan", right: "El seu" },
+                        { left: "Aquest llibre", right: "Aquest" }
+                    ]
+                },
+                test: [
+                    {
+                        question: "Quin tipus de substantiu és 'amor'?",
+                        options: ["Concret", "Abstracte", "Col·lectiu", "Propi"],
+                        correct: 1
+                    },
+                    {
+                        question: "Quin pronom substitueix 'els llibres'?",
+                        options: ["Ell", "Els", "El", "Els quals"],
+                        correct: 1
+                    },
+                    {
+                        question: "'València' és un substantiu:",
+                        options: ["Comú", "Propi", "Col·lectiu", "Abstracte"],
+                        correct: 1
+                    },
+                    {
+                        question: "Quin pronom és possessiu?",
+                        options: ["Jo", "Aquest", "Meu", "Qui"],
+                        correct: 2
+                    }
+                ],
+                games: ["memory", "match"]
+            },
+
+            adverbis: {
+                title: "Adverbis i Locucions",
+                icon: "⚡",
+                color: "#4ECDC4",
+                study: {
+                    theory: [
+                        {
+                            title: "Els Adverbis",
+                            content: "Són paraules invariables (no canvien de gènere ni nombre) que indiquen o complementen el verb, adjectiu o adverbi.",
+                            types: [
+                                "De lloc (ací, allí, enllà)",
+                                "De temps (ara, abans, després)",
+                                "De manera (bé, malament, així)",
+                                "De quantitat (molt, poc, massa)",
+                                "D'afirmació (sí, certament)",
+                                "De negació (no, gens)"
+                            ]
+                        },
+                        {
+                            title: "Locucions Adverbials",
+                            content: "Són grups de paraules que funcionen com un sol adverbi.",
+                            examples: [
+                                "De lloc: a prop de, davant de, damunt de",
+                                "De temps: de matí, per la nit, de tant en tant",
+                                "De manera: a poc a poc, de pressa, a la babalà",
+                                "De quantitat: un poc, una miqueta, a cabassos"
+                            ]
+                        }
+                    ]
+                },
+                test: [
+                    {
+                        question: "Quin adverbi indica temps?",
+                        options: ["Ací", "Ara", "Bé", "Molt"],
+                        correct: 1
+                    },
+                    {
+                        question: "'De tant en tant' és una:",
+                        options: ["Adverbi simple", "Locució adverbial", "Preposició", "Conjunció"],
+                        correct: 1
+                    },
+                    {
+                        question: "Quin adverbi indica manera?",
+                        options: ["Abans", "Allí", "Ràpidament", "Massa"],
+                        correct: 2
+                    }
+                ],
+                games: ["speed", "match"]
+            },
+
+            accentuacio: {
+                title: "Accentuació Diacrítica",
+                icon: "´",
+                color: "#FFE66D",
+                study: {
+                    theory: [
+                        {
+                            title: "Què és?",
+                            content: "L'accentuació diacrítica és l'ús de l'accent gràfic per a diferenciar paraules que s'escriuen igual però tenen significats diferents.",
+                            table: [
+                                { word: "ma/mà", meaning: "possessiu / part del cos" },
+                                { word: "mon/món", meaning: "possessiu / planeta" },
+                                { word: "son/són", meaning: "possessiu o dormir / verb ser" },
+                                { word: "te/té", meaning: "infusió o pronom / verb tenir" },
+                                { word: "mes/més", meaning: "però / quantitat" },
+                                { word: "deu/déu", meaning: "nombre / ésser superior" },
+                                { word: "be/bé", meaning: "animal / adverbi" },
+                                { word: "se/sé", meaning: "pronom / verb saber" },
+                                { word: "si/sí", meaning: "condició / afirmació" },
+                                { word: "vos/vós", meaning: "pronom feble / tractament formal" }
+                            ]
+                        }
+                    ]
+                },
+                test: [
+                    {
+                        question: "Quina diferència hi ha entre 'ma' i 'mà'?",
+                        options: ["Cap", "Possessiu vs part del cos", "Verb vs nom", "Masculí vs femení"],
+                        correct: 1
+                    },
+                    {
+                        question: "'Té' amb accent significa:",
+                        options: ["Infusió", "Verb tenir", "Pronom", "Conjunció"],
+                        correct: 1
+                    },
+                    {
+                        question: "'Més' significa:",
+                        options: ["Però", "Quantitat", "Temps", "Lloc"],
+                        correct: 1
+                    }
+                ],
+                games: ["memory", "speed"]
+            },
+
+            diftong: {
+                title: "Diftong i Hiat",
+                icon: "🎵",
+                color: "#9B59B6",
+                study: {
+                    theory: [
+                        {
+                            title: "Diftong",
+                            content: "Hi ha diftong quan dues vocals van juntes en la mateixa síl·laba.",
+                            formation: [
+                                "Vocal forta + feble (ai, ei, oi, au, eu, ou)",
+                                "Vocal feble + forta (ia, ie, io, ua, ue, uo)",
+                                "Dues vocals febles (iu, ui)"
+                            ],
+                            examples: ["aire", "peu", "oi", "au", "iaia"]
+                        },
+                        {
+                            title: "Hiat",
+                            content: "Hi ha hiat quan dues vocals van juntes però es separen en síl·labes diferents.",
+                            formation: [
+                                "Dues vocals fortes (pa-e-lla)",
+                                "Vocal feble amb accent (ra-ïm, ve-ï-na)"
+                            ],
+                            remember: "El diftong va en una sola síl·laba. L'hiat va en dues síl·labes. L'accent en í o ú trenca el diftong."
+                        }
+                    ]
+                },
+                test: [
+                    {
+                        question: "Quina paraula té diftong?",
+                        options: ["Paella", "Aigua", "Veïna", "Raïm"],
+                        correct: 1
+                    },
+                    {
+                        question: "En 'raïm', què hi ha?",
+                        options: ["Diftong", "Hiat", "Triphthong", "Res"],
+                        correct: 1
+                    },
+                    {
+                        question: "Què trenca el diftong?",
+                        options: ["L'apòstrof", "L'accent en í o ú", "La coma", "El punt"],
+                        correct: 1
+                    }
+                ],
+                games: ["match", "speed"]
+            },
+
+            dieresi: {
+                title: "Dièresi",
+                icon: "¨",
+                color: "#E74C3C",
+                study: {
+                    theory: [
+                        {
+                            title: "La Dièresi (¨)",
+                            content: "És un signe gràfic que es posa damunt de la u perquè es pronuncie quan normalment seria muda.",
+                            uses: [
+                                "En combinacions gue, gui, que, qui per a trencar el diftong",
+                                "Indica que dues vocals no van juntes en la mateixa síl·laba"
+                            ],
+                            examples: [
+                                { word: "raïm", syllables: "ra-i-m" },
+                                { word: "veïna", syllables: "ve-i-na" },
+                                { word: "països", syllables: "pa-i-sos" }
+                            ]
+                        }
+                    ]
+                },
+                test: [
+                    {
+                        question: "Quan s'usa la dièresi?",
+                        options: ["Sempre", "Per a trencar diftong", "En vocals fortes", "En consonants"],
+                        correct: 1
+                    },
+                    {
+                        question: "Com es separa 'raïm'?",
+                        options: ["rai-m", "ra-i-m", "r-aim", "raim"],
+                        correct: 1
+                    }
+                ],
+                games: ["memory", "match"]
+            },
+
+            llenguatge: {
+                title: "Llenguatge Col·loquial i Formal",
+                icon: "💬",
+                color: "#3498DB",
+                study: {
+                    theory: [
+                        {
+                            title: "Llenguatge Col·loquial",
+                            content: "És el llenguatge de cada dia, que utilitzem amb amics, família o gent propera.",
+                            characteristics: [
+                                "Paraules senzilles i normals",
+                                "Frases curtes i directes",
+                                "Expressions o dites populars",
+                                "Molt proper i natural"
+                            ]
+                        },
+                        {
+                            title: "Llenguatge Formal",
+                            content: "És el llenguatge que fem servir en situacions més serioses.",
+                            characteristics: [
+                                "Paraules correctes i ben triades",
+                                "Frases completes i ordenades",
+                                "Evita expressions massa familiars",
+                                "Respectuós i educat"
+                            ],
+                            remember: "Cal saber adaptar el llenguatge segons la situació!"
+                        }
+                    ]
+                },
+                test: [
+                    {
+                        question: "On usaríem llenguatge formal?",
+                        options: ["Amb amics", "A l'escola", "A la platja", "Jugant"],
+                        correct: 1
+                    },
+                    {
+                        question: "Quina és característica del llenguatge col·loquial?",
+                        options: ["Frases llargues", "Paraules senzilles", "Molt tècnic", "Respectuós"],
+                        correct: 1
+                    }
+                ],
+                games: ["match", "speed"]
+            },
+
+            significat: {
+                title: "Significat Literal i Simbòlic",
+                icon: "🎯",
+                color: "#F39C12",
+                study: {
+                    theory: [
+                        {
+                            title: "Significat Literal",
+                            content: "És el que una paraula o frase vol dir exactament, sense buscar un altre sentit.",
+                            examples: [
+                                "El gat dorm al sofà → Un gat està dormint al sofà",
+                                "Plou molt → Està caient molta aigua del cel"
+                            ]
+                        },
+                        {
+                            title: "Significat Simbòlic",
+                            content: "És el que una paraula, frase o imatge representa o vol transmetre.",
+                            examples: [
+                                "El cor → Amor o afecte",
+                                "La rosa → Bellesa o amistat",
+                                "Plou a bots i barrals → Plou molt (expressió)"
+                            ]
+                        }
+                    ]
+                },
+                test: [
+                    {
+                        question: "El cor té significat:",
+                        options: ["Literal", "Simbòlic", "Gramatical", "Històric"],
+                        correct: 1
+                    },
+                    {
+                        question: "'Plou a bots i barrals' és:",
+                        options: ["Literal", "Simbòlic", "Incorrecte", "Estranger"],
+                        correct: 1
+                    }
+                ],
+                games: ["memory", "match"]
+            },
+
+            derivacio: {
+                title: "Derivació amb Prefixos i Sufixos",
+                icon: "🔧",
+                color: "#1ABC9C",
+                study: {
+                    theory: [
+                        {
+                            title: "La Derivació",
+                            content: "És un procés que serveix per a formar paraules noves a partir d'una paraula base.",
+                            table: [
+                                { type: "Prefix", position: "Davant", changes: "Significat" },
+                                { type: "Sufix", position: "Darrere", changes: "Significat i vegades tipus" }
+                            ],
+                            example: {
+                                base: "feliç",
+                                prefix: "infeliç (in-)",
+                                suffix: "felicitat (-tat)"
+                            }
+                        }
+                    ]
+                },
+                test: [
+                    {
+                        question: "On va el prefix?",
+                        options: ["Darrere", "Davant", "Al mig", "A banda"],
+                        correct: 1
+                    },
+                    {
+                        question: "Què canvia el sufix?",
+                        options: ["Només la posició", "Significat i vegades tipus", "Res", "Només l'ortografia"],
+                        correct: 1
+                    }
+                ],
+                games: ["match", "memory"]
+            },
+
+            oracio: {
+                title: "Oració: Subjecte i Predicat",
+                icon: "📝",
+                color: "#E67E22",
+                study: {
+                    theory: [
+                        {
+                            title: "L'Oració",
+                            content: "Tota oració té dos parts fonamentals:",
+                            parts: [
+                                { name: "Subjecte", description: "Qui fa l'acció o de qui es parla", example: "La Maria" },
+                                { name: "Predicat", description: "El que s'explica del subjecte", example: "menja una poma" }
+                            ],
+                            remember: "Subjecte → qui fa l'acció. Predicat → què fa o què passa amb el subjecte."
+                        }
+                    ]
+                },
+                test: [
+                    {
+                        question: "Què és el subjecte?",
+                        options: ["El que s'explica", "Qui fa l'acció", "El verb", "L'adjectiu"],
+                        correct: 1
+                    },
+                    {
+                        question: "En 'El gat dorm', quin és el predicat?",
+                        options: ["El gat", "dorm", "El", "gat dorm"],
+                        correct: 1
+                    }
+                ],
+                games: ["match", "speed"]
+            },
+
+            paraules: {
+                title: "Paraules Compostes",
+                icon: "🧩",
+                color: "#9B59B6",
+                study: {
+                    theory: [
+                        {
+                            title: "Paraules Compostes",
+                            content: "Són paraules que es formen unint dues paraules simples.",
+                            example: {
+                                word: "parabrises",
+                                parts: ["para", "brises"],
+                                meaning: "Objecte que para les brises del cotxe"
+                            }
+                        }
+                    ]
+                },
+                test: [
+                    {
+                        question: "De quines paraules ve 'parabrises'?",
+                        options: ["Para + brisa", "Para + brises", "Par + abrises", "Para + vent"],
+                        correct: 1
+                    }
+                ],
+                games: ["memory", "match"]
+            },
+
+            connectors: {
+                title: "Connectors",
+                icon: "🔗",
+                color: "#34495E",
+                study: {
+                    theory: [
+                        {
+                            title: "Els Connectors",
+                            content: "Són les paraules que relacionen els paràgrafs i frases, organitzen la informació i guien al lector."
+                        }
+                    ]
+                },
+                test: [
+                    {
+                        question: "Què fan els connectors?",
+                        options: ["Només adornen", "Relacionen i organitzen", "Són verbs", "Són noms"],
+                        correct: 1
+                    }
+                ],
+                games: ["match"]
+            },
+
+            barbarismes: {
+                title: "Neologismes, Arcaismes i Barbarismes",
+                icon: "⚠️",
+                color: "#E74C3C",
+                study: {
+                    theory: [
+                        {
+                            title: "Neologismes",
+                            content: "Paraules noves creades per a nous aparells o realitats.",
+                            examples: ["telèfon", "fotocopiadora", "supersònic"]
+                        },
+                        {
+                            title: "Manlleus o Préstecs",
+                            content: "Paraules que prenem d'una altra llengua.",
+                            examples: ["òpera (italià)", "futbol (anglès)", "safareig (àrab)"]
+                        },
+                        {
+                            title: "Barbarismes",
+                            content: "Elements lingüístics d'origen estranger no assimilats. Són manlleus innecessaris.",
+                            examples: [
+                                { wrong: "A lo millor", correct: "Potser, tal vegada" },
+                                { wrong: "Antes", correct: "Abans" },
+                                { wrong: "Bocadillo", correct: "Entrepà" },
+                                { wrong: "Bueno", correct: "Bé, d'acord" }
+                            ]
+                        }
+                    ]
+                },
+                test: [
+                    {
+                        question: "Què és un barbarisme?",
+                        options: ["Paraula nova", "Manlleu innecessari", "Paraula antiga", "Sinònim"],
+                        correct: 1
+                    },
+                    {
+                        question: "Com es diu correctament 'bocadillo'?",
+                        options: ["Bocata", "Entrepà", "Pa", "Sandvitx"],
+                        correct: 1
+                    }
+                ],
+                games: ["match", "speed"]
+            },
+
+            apostrof: {
+                title: "Apòstrof i Contracció",
+                icon: "'",
+                color: "#16A085",
+                study: {
+                    theory: [
+                        {
+                            title: "L'Apòstrof (')",
+                            content: "S'utilitza per a suprimir una vocal final quan la següent comença per vocal.",
+                            uses: [
+                                "Articles: l'amic, l'aigua",
+                                "Pronoms febles: m'agrada, t'estime",
+                                "Altres paraules: qu'és, tanquen'l"
+                            ]
+                        },
+                        {
+                            title: "La Contracció",
+                            content: "Unió de dues paraules en una sola.",
+                            table: [
+                                { preposition: "a", article: "el", result: "al" },
+                                { preposition: "de", article: "el", result: "del" },
+                                { preposition: "en", article: "el", result: "en el (no es contrau)" }
+                            ]
+                        }
+                    ]
+                },
+                test: [
+                    {
+                        question: "Quan s'usa l'apòstrof?",
+                        options: ["Sempre", "Per evitar dos vocals juntes", "En plural", "En verbs"],
+                        correct: 1
+                    },
+                    {
+                        question: "Com es contrau 'a + el'?",
+                        options: ["ael", "al", "a el", "l'a"],
+                        correct: 1
+                    }
+                ],
+                games: ["speed", "match"]
+            }
+        };
+
+        // Estado de la app
+        let currentTopic = null;
+        let currentTab = 'study';
+        let score = parseInt(localStorage.getItem('valencia6_score')) || 0;
+        let streak = 0;
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('App iniciada');
+            renderTopics();
+            updateScore();
+        });
+
+        // Renderizar temas
+        function renderTopics() {
+            const grid = document.getElementById('topicsGrid');
+            if (!grid) return;
+            
+            grid.innerHTML = '';
+            
+            Object.keys(topicsData).forEach(key => {
+                const topic = topicsData[key];
+                const progress = getTopicProgress(key);
+                
+                const card = document.createElement('div');
+                card.className = 'topic-card';
+                card.style.borderTop = `4px solid ${topic.color}`;
+                card.onclick = () => openTopic(key);
+                
+                card.innerHTML = `
+                    <span class="topic-icon">${topic.icon}</span>
+                    <div class="topic-title">${topic.title}</div>
+                    <div class="topic-progress" style="width: ${progress}%"></div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        function getTopicProgress(topicKey) {
+            const saved = localStorage.getItem(`valencia6_progress_${topicKey}`);
+            return saved ? parseInt(saved) : 0;
+        }
+
+        function setTopicProgress(topicKey, progress) {
+            localStorage.setItem(`valencia6_progress_${topicKey}`, progress);
+        }
+
+        // Abrir tema
+        function openTopic(topicKey) {
+            console.log('Abriendo tema:', topicKey);
+            currentTopic = topicKey;
+            const topic = topicsData[topicKey];
+            
+            if (!topic) {
+                console.error('Tema no encontrado:', topicKey);
+                return;
+            }
+            
+            document.getElementById('homeScreen').style.display = 'none';
+            document.getElementById('topicScreen').style.display = 'block';
+            document.getElementById('scoreDisplay').style.display = 'flex';
+            document.getElementById('topicTitle').textContent = topic.title;
+            
+            // Reset tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            tabs[0].classList.add('active');
+            
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById('studyTab').classList.add('active');
+            
+            // Renderizar contenido
+            renderStudy();
+            renderTest();
+            renderGames();
+            
+            // Actualizar progreso visual
+            document.getElementById('topicProgress').style.width = getTopicProgress(topicKey) + '%';
+            
+            // Scroll al inicio
+            document.getElementById('topicScreen').scrollTop = 0;
+        }
+
+        // Volver al inicio
+        function goHome() {
+            document.getElementById('homeScreen').style.display = 'flex';
+            document.getElementById('topicScreen').style.display = 'none';
+            document.getElementById('scoreDisplay').style.display = 'none';
+            document.getElementById('streakCounter').classList.remove('active');
+            currentTopic = null;
+            streak = 0;
+            renderTopics();
+            window.scrollTo(0, 0);
+        }
+
+        // Cambiar tab - CORREGIDO
+        function switchTab(tab, element) {
+            console.log('Cambiando a tab:', tab);
+            currentTab = tab;
+            
+            // Actualizar botones
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            if (element) {
+                element.classList.add('active');
+            } else {
+                // Buscar el botón correspondiente
+                const tabs = document.querySelectorAll('.tab');
+                if (tab === 'study') tabs[0].classList.add('active');
+                if (tab === 'test') tabs[1].classList.add('active');
+                if (tab === 'games') tabs[2].classList.add('active');
+            }
+            
+            // Actualizar contenido
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            const contentTab = document.getElementById(tab + 'Tab');
+            if (contentTab) {
+                contentTab.classList.add('active');
+            }
+            
+            // Re-renderizar según el tab
+            if (tab === 'study') renderStudy();
+            if (tab === 'test') renderTest();
+            if (tab === 'games') renderGames();
+        }
+
+        // Renderizar estudio
+        function renderStudy() {
+            const container = document.getElementById('studyTab');
+            if (!container || !currentTopic) return;
+            
+            const topic = topicsData[currentTopic];
+            if (!topic.study) {
+                container.innerHTML = '<p style="text-align: center; padding: 40px;">No hi ha contingut d\'estudi disponible.</p>';
+                return;
+            }
+            
+            let html = '';
+            
+            if (topic.study.theory) {
+                topic.study.theory.forEach((section, idx) => {
+                    html += `
+                        <div class="study-card" style="animation: fadeIn 0.5s ease ${idx * 0.1}s both">
+                            <h3>📖 ${section.title}</h3>
+                            <p>${section.content}</p>
+                            
+                            ${section.types ? `
+                                <div class="highlight-box">
+                                    <strong>Tipus:</strong>
+                                    <ul style="margin-top: 10px;">
+                                        ${section.types.map(t => `<li>${t}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            ` : ''}
+                            
+                            ${section.examples ? `
+                                <div style="margin-top: 15px;">
+                                    <strong>Exemples:</strong>
+                                    ${section.examples.map(e => `
+                                        <div class="example-box">
+                                            ${typeof e === 'string' ? e : `<strong>${e.word}</strong> → ${e.syllables || e.meaning}`}
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                            
+                            ${section.table ? `
+                                <div class="highlight-box responsive-table" style="margin-top: 15px;">
+                                    <table style="width: 100%; min-width: 280px; border-collapse: collapse; font-size: 0.9rem;">
+                                        ${section.table.map((row, i) => `
+                                            <tr style="${i === 0 ? 'font-weight: bold; background: rgba(0,0,0,0.05);' : ''}">
+                                                ${Object.values(row).map(v => `<td style="padding: 8px; border: 1px solid #ddd;">${v}</td>`).join('')}
+                                            </tr>
+                                        `).join('')}
+                                    </table>
+                                </div>
+                            ` : ''}
+                            
+                            ${section.parts ? `
+                                <div style="margin-top: 15px;">
+                                    ${section.parts.map(p => `
+                                        <div class="example-box">
+                                            <strong>${p.name}:</strong> ${p.description}<br>
+                                            <em>Ex: ${p.example}</em>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                            
+                            ${section.remember ? `
+                                <div class="highlight-box" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-color: var(--success);">
+                                    💡 <strong>Recorda:</strong> ${section.remember}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+            }
+            
+            // Juego de emparejar para estudiar
+            if (topic.study.examples && topic.study.examples.length > 0 && topic.study.examples[0].left) {
+                html += `
+                    <div class="study-card">
+                        <h3>🎮 Practica: Emparella</h3>
+                        <p>Relaciona cada element amb la seua descripció</p>
+                        <div class="match-game" style="margin-top: 20px;" id="studyMatch"></div>
+                    </div>
+                `;
+                
+                setTimeout(() => initStudyMatch(topic.study.examples), 100);
+            }
+            
+            container.innerHTML = html;
+        }
+
+        function initStudyMatch(examples) {
+            const container = document.getElementById('studyMatch');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            const leftCol = document.createElement('div');
+            leftCol.className = 'match-column';
+            const rightCol = document.createElement('div');
+            rightCol.className = 'match-column';
+            
+            const shuffled = [...examples].sort(() => Math.random() - 0.5);
+            
+            shuffled.forEach((ex, idx) => {
+                const left = document.createElement('div');
+                left.className = 'match-item';
+                left.textContent = ex.left;
+                left.dataset.pair = idx;
+                
+                const right = document.createElement('div');
+                right.className = 'match-item';
+                right.textContent = ex.right;
+                right.dataset.pair = idx;
+                
+                leftCol.appendChild(left);
+                rightCol.appendChild(right);
+            });
+            
+            container.appendChild(leftCol);
+            container.appendChild(rightCol);
+            
+            let selected = null;
+            container.querySelectorAll('.match-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    if (this.classList.contains('matched')) return;
+                    
+                    if (!selected) {
+                        selected = this;
+                        this.classList.add('selected');
+                    } else {
+                        if (selected.dataset.pair === this.dataset.pair && selected !== this) {
+                            selected.classList.add('matched');
+                            this.classList.add('matched');
+                            selected.classList.remove('selected');
+                            showToast('Correcte! 🎉', 'success');
+                            addPoints(10);
+                        } else {
+                            this.classList.add('wrong');
+                            selected.classList.add('wrong');
+                            setTimeout(() => {
+                                this.classList.remove('wrong');
+                                selected.classList.remove('wrong', 'selected');
+                            }, 500);
+                            streak = 0;
+                            updateStreak();
+                        }
+                        selected = null;
+                    }
+                });
+            });
+        }
+
+        // Renderizar test
+        function renderTest() {
+            const container = document.getElementById('quizContainer');
+            if (!container || !currentTopic) return;
+            
+            const topic = topicsData[currentTopic];
+            
+            if (!topic.test || topic.test.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">No hi ha test disponible per a aquest tema.</p>';
+                return;
+            }
+            
+            let currentQuestion = 0;
+            let correctAnswers = 0;
+            
+            function showQuestion() {
+                if (currentQuestion >= topic.test.length) {
+                    finishQuiz();
+                    return;
+                }
+                
+                const q = topic.test[currentQuestion];
+                
+                container.innerHTML = `
+                    <div class="question-card">
+                        <div class="question-number">${currentQuestion + 1}/${topic.test.length}</div>
+                        <h3 class="question-text">${q.question}</h3>
+                        <div class="answer-options">
+                            ${q.options.map((opt, idx) => `
+                                <button class="answer-btn" onclick="answerQuestion(${idx})">
+                                    <span class="answer-indicator">${String.fromCharCode(65 + idx)}</span>
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            window.answerQuestion = function(answerIdx) {
+                const q = topic.test[currentQuestion];
+                const buttons = container.querySelectorAll('.answer-btn');
+                
+                buttons.forEach((btn, idx) => {
+                    btn.classList.add('disabled');
+                    if (idx === q.correct) {
+                        btn.classList.add('correct');
+                    } else if (idx === answerIdx && idx !== q.correct) {
+                        btn.classList.add('wrong');
+                    }
+                });
+                
+                if (answerIdx === q.correct) {
+                    correctAnswers++;
+                    streak++;
+                    addPoints(20 + (streak > 1 ? streak * 5 : 0));
+                    showToast('Correcte! 🎉', 'success');
+                    updateStreak();
+                    createConfetti();
+                } else {
+                    streak = 0;
+                    updateStreak();
+                    showToast('Incorrecte 😔', 'error');
+                }
+                
+                setTimeout(() => {
+                    currentQuestion++;
+                    showQuestion();
+                }, 1500);
+            };
+            
+            function finishQuiz() {
+                const percentage = Math.round((correctAnswers / topic.test.length) * 100);
+                setTopicProgress(currentTopic, Math.max(getTopicProgress(currentTopic), percentage));
+                
+                container.innerHTML = `
+                    <div class="question-card" style="text-align: center;">
+                        <div style="font-size: 60px; margin-bottom: 20px;">${percentage >= 70 ? '🏆' : percentage >= 50 ? '👍' : '💪'}</div>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 15px;">Test Completat!</h3>
+                        <p style="font-size: 1.1rem; margin-bottom: 20px;">
+                            Has encertat <strong>${correctAnswers}</strong> de <strong>${topic.test.length}</strong><br>
+                            <span style="color: ${percentage >= 70 ? 'var(--success)' : percentage >= 50 ? 'var(--warning)' : 'var(--error)'}; font-size: 1.8rem; font-weight: 900;">
+                                ${percentage}%
+                            </span>
+                        </p>
+                        <button class="modal-btn" onclick="renderTest()">Tornar a fer</button>
+                    </div>
+                `;
+                
+                if (percentage >= 70) {
+                    createConfetti();
+                    showModal('🎉', 'Excel·lent!', `Has aconseguit ${percentage}% d'encerts!`);
+                }
+            }
+            
+            showQuestion();
+        }
+
+        // Renderizar juegos
+        function renderGames() {
+            const container = document.getElementById('gamesGrid');
+            if (!container || !currentTopic) return;
+            
+            const topic = topicsData[currentTopic];
+            
+            const games = {
+                memory: {
+                    title: "Memory",
+                    desc: "Troba les parelles de paraules",
+                    icon: "🧠",
+                    color: "memory"
+                },
+                match: {
+                    title: "Emparella",
+                    desc: "Relaciona conceptes",
+                    icon: "🎯",
+                    color: "match"
+                },
+                speed: {
+                    title: "Velocitat",
+                    desc: "Respon el més ràpid possible",
+                    icon: "⚡",
+                    color: "speed"
+                }
+            };
+            
+            container.innerHTML = '';
+            
+            if (!topic.games) {
+                container.innerHTML = '<p style="text-align: center; padding: 40px;">No hi ha jocs disponibles.</p>';
+                return;
+            }
+            
+            topic.games.forEach(gameKey => {
+                const game = games[gameKey];
+                if (!game) return;
+                
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.innerHTML = `
+                    <div class="game-header ${game.color}">
+                        <div class="game-icon">${game.icon}</div>
+                        <div class="game-title">${game.title}</div>
+                    </div>
+                    <div class="game-body">
+                        <p style="margin-bottom: 15px; color: #666; font-size: 0.95rem;">${game.desc}</p>
+                        <button class="play-btn ${game.color}" onclick="startGame('${gameKey}')">
+                            Jugar!
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Iniciar juego
+        function startGame(gameType) {
+            const container = document.getElementById('gamesTab');
+            const topic = topicsData[currentTopic];
+            
+            container.innerHTML = `
+                <div style="text-align: center; margin-bottom: 20px; padding-top: 10px;">
+                    <button class="back-btn" onclick="renderGames()" style="position: static; margin-bottom: 10px; background: var(--primary); color: white;">
+                        ← Tornar als jocs
+                    </button>
+                    <h3 style="color: var(--dark); font-size: 1.4rem; margin-top: 10px;">
+                        ${gameType === 'memory' ? '🧠 Memory' : gameType === 'match' ? '🎯 Emparella' : '⚡ Velocitat'}
+                    </h3>
+                </div>
+                <div id="gameArea"></div>
+            `;
+            
+            const gameArea = document.getElementById('gameArea');
+            
+            switch(gameType) {
+                case 'memory':
+                    initMemoryGame(gameArea, topic);
+                    break;
+                case 'match':
+                    initMatchGame(gameArea, topic);
+                    break;
+                case 'speed':
+                    initSpeedGame(gameArea, topic);
+                    break;
+            }
+        }
+
+        // Juego Memory
+        function initMemoryGame(container, topic) {
+            const pairs = [
+                { id: 1, content: "Substantiu", match: "Nom" },
+                { id: 2, content: "Adverbi", match: "Modifica verb" },
+                { id: 3, content: "Diftong", match: "Dues vocals juntes" },
+                { id: 4, content: "Hiat", match: "Dues vocals separades" },
+                { id: 5, content: "Dièresi", match: "Trenca diftong" },
+                { id: 6, content: "Apòstrof", match: "Evita vocals juntes" }
+            ];
+            
+            const cards = [...pairs, ...pairs.map(p => ({...p, isMatch: true}))].sort(() => Math.random() - 0.5);
+            
+            container.innerHTML = `<div class="memory-game" id="memoryGrid"></div>`;
+            const grid = document.getElementById('memoryGrid');
+            
+            let flipped = [];
+            let matched = 0;
+            
+            cards.forEach((card, idx) => {
+                const div = document.createElement('div');
+                div.className = 'memory-card';
+                div.dataset.id = card.id;
+                div.dataset.isMatch = card.isMatch || false;
+                div.innerHTML = `
+                    <span style="font-size: 1.5rem; color: white; font-weight: bold;">?</span>
+                    <div class="memory-card-content">${card.isMatch ? card.match : card.content}</div>
+                `;
+                
+                div.addEventListener('click', function() {
+                    if (flipped.length < 2 && !this.classList.contains('flipped') && !this.classList.contains('matched')) {
+                        this.classList.add('flipped');
+                        flipped.push(this);
+                        
+                        if (flipped.length === 2) {
+                            const [c1, c2] = flipped;
+                            const id1 = c1.dataset.id;
+                            const id2 = c2.dataset.id;
+                            const isMatch1 = c1.dataset.isMatch === 'true';
+                            const isMatch2 = c2.dataset.isMatch === 'true';
+                            
+                            if (id1 === id2 && isMatch1 !== isMatch2) {
+                                setTimeout(() => {
+                                    c1.classList.add('matched');
+                                    c2.classList.add('matched');
+                                    matched++;
+                                    addPoints(15);
+                                    showToast('Parella trobada! 🎉', 'success');
+                                    
+                                    if (matched === pairs.length) {
+                                        setTimeout(() => {
+                                            showModal('🏆', 'Felicitats!', 'Has trobat totes les parelles!');
+                                            addPoints(50);
+                                        }, 500);
+                                    }
+                                    flipped = [];
+                                }, 500);
+                            } else {
+                                setTimeout(() => {
+                                    c1.classList.remove('flipped');
+                                    c2.classList.remove('flipped');
+                                    flipped = [];
+                                }, 1000);
+                            }
+                        }
+                    }
+                });
+                
+                grid.appendChild(div);
+            });
+        }
+
+        // Juego Match
+        function initMatchGame(container, topic) {
+            const data = topic.study.examples || [
+                { left: "Substantiu", right: "Nom d'una cosa" },
+                { left: "Adverbi", right: "Modifica el verb" },
+                { left: "Diftong", right: "Ai, ei, oi..." },
+                { left: "Hiat", right: "Pa-ella" }
+            ];
+            
+            container.innerHTML = `<div class="match-game" id="matchGameArea"></div>`;
+            const gameArea = document.getElementById('matchGameArea');
+            
+            const leftCol = document.createElement('div');
+            leftCol.className = 'match-column';
+            const rightCol = document.createElement('div');
+            rightCol.className = 'match-column';
+            
+            const shuffledRight = [...data].sort(() => Math.random() - 0.5);
+            
+            data.forEach((item, idx) => {
+                const left = document.createElement('div');
+                left.className = 'match-item';
+                left.textContent = item.left;
+                left.dataset.pair = idx;
+                
+                const right = document.createElement('div');
+                right.className = 'match-item';
+                right.textContent = shuffledRight[idx].right;
+                right.dataset.pair = data.indexOf(shuffledRight[idx]);
+                
+                leftCol.appendChild(left);
+                rightCol.appendChild(right);
+            });
+            
+            gameArea.appendChild(leftCol);
+            gameArea.appendChild(rightCol);
+            
+            let selected = null;
+            let matches = 0;
+            
+            gameArea.querySelectorAll('.match-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    if (this.classList.contains('matched')) return;
+                    
+                    if (!selected) {
+                        selected = this;
+                        this.classList.add('selected');
+                    } else {
+                        if (selected.dataset.pair === this.dataset.pair && selected !== this) {
+                            selected.classList.add('matched');
+                            this.classList.add('matched');
+                            selected.classList.remove('selected');
+                            matches++;
+                            addPoints(10);
+                            showToast('Correcte! 🎯', 'success');
+                            
+                            if (matches === data.length) {
+                                setTimeout(() => {
+                                    showModal('🎉', 'Excel·lent!', 'Has emparellat tot!');
+                                    addPoints(30);
+                                }, 500);
+                            }
+                        } else {
+                            this.classList.add('wrong');
+                            selected.classList.add('wrong');
+                            setTimeout(() => {
+                                this.classList.remove('wrong');
+                                selected.classList.remove('wrong', 'selected');
+                            }, 500);
+                        }
+                        selected = null;
+                    }
+                });
+            });
+        }
+
+        // Juego Speed
+        function initSpeedGame(container, topic) {
+            const questions = topic.test || [
+                { q: "El substantiu nomina...", a: ["Persones", "Verbs", "Adjectius"], correct: 0 },
+                { q: "L'adverbi modifica...", a: ["Noms", "Verbs", "Articles"], correct: 1 },
+                { q: "Diftong: dues vocals...", a: ["Separades", "Junts", "Iguals"], correct: 1 }
+            ];
+            
+            let currentQ = 0;
+            let gameScore = 0;
+            let timeLeft = 30;
+            
+            container.innerHTML = `
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="font-size: 2.5rem; font-weight: 900; color: var(--primary);" id="speedTimer">30</div>
+                    <div style="color: #666; font-size: 0.9rem;">segons</div>
+                </div>
+                <div id="speedQuestion"></div>
+            `;
+            
+            const timer = setInterval(() => {
+                timeLeft--;
+                const timerEl = document.getElementById('speedTimer');
+                if (timerEl) timerEl.textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    endSpeedGame();
+                }
+            }, 1000);
+            
+            function showSpeedQuestion() {
+                if (currentQ >= questions.length) {
+                    currentQ = 0;
+                }
+                
+                const q = questions[currentQ];
+                const containerQ = document.getElementById('speedQuestion');
+                if (!containerQ) return;
+                
+                containerQ.innerHTML = `
+                    <div class="question-card">
+                        <h3 class="question-text">${q.question || q.q}</h3>
+                        <div class="answer-options">
+                            ${(q.options || q.a).map((opt, idx) => `
+                                <button class="answer-btn" onclick="speedAnswer(${idx})">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            window.speedAnswer = function(idx) {
+                const q = questions[currentQ];
+                const correct = q.correct;
+                
+                if (idx === correct) {
+                    addPoints(10);
+                    gameScore += 10;
+                    showToast('+10 punts! ⚡', 'success');
+                    timeLeft = Math.min(timeLeft + 3, 30);
+                } else {
+                    timeLeft = Math.max(timeLeft - 5, 0);
+                    showToast('-5 segons! 😰', 'error');
+                }
+                
+                currentQ++;
+                showSpeedQuestion();
+            };
+            
+            function endSpeedGame() {
+                showModal('⏰', 'Temps esgotat!', `Has aconseguit ${gameScore} punts!`);
+                renderGames();
+            }
+            
+            showSpeedQuestion();
+        }
+
+        // Utilidades
+        function addPoints(points) {
+            score += points;
+            localStorage.setItem('valencia6_score', score);
+            updateScore();
+            
+            const display = document.getElementById('scoreDisplay');
+            if (display) {
+                display.style.transform = 'scale(1.3)';
+                setTimeout(() => display.style.transform = 'scale(1)', 200);
+            }
+        }
+
+        function updateScore() {
+            const el = document.getElementById('scoreValue');
+            if (el) el.textContent = score;
+        }
+
+        function updateStreak() {
+            const counter = document.getElementById('streakCounter');
+            const value = document.getElementById('streakValue');
+            
+            if (!counter || !value) return;
+            
+            if (streak > 1) {
+                counter.classList.add('active');
+                value.textContent = streak + ' 🔥';
+            } else {
+                counter.classList.remove('active');
+            }
+        }
+
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            
+            toast.textContent = message;
+            toast.className = 'toast ' + type;
+            toast.classList.add('show');
+            
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        function showModal(icon, title, message) {
+            document.getElementById('modalIcon').textContent = icon;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('modal').classList.add('active');
+            createConfetti();
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '100%';
+                    confetti.style.background = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#9B59B6', '#F39C12'][Math.floor(Math.random() * 5)];
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 100);
+            }
+        }
+
+        // Prevenir zoom en móviles
+        document.addEventListener('touchmove', function(e) {
+            if (e.touches.length > 1) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+    </script>
+</body>
+</html>
